@@ -1,0 +1,22 @@
+﻿The circuit breaker pattern is used to prevent a system from repeatedly invoking a failing service, thereby avoiding cascading failures, resource exhaustion, and system slow-downs.
+
+
+Closed: everything normal, requests pass through. (line 26) 
+newsletter.kanaiyakatarmal.com
+
+Open: after a threshold of failures, calls fail immediately without hitting the failing service. (line 28) 
+newsletter.kanaiyakatarmal.com
+
+Half-open: after a break duration, a few calls are allowed to test recovery. (line 30)
+
+
+//=============
+Step 1: Create a new Web API project
+dotnet new webapi -n CircuitBreakerDemo
+cd CircuitBreakerDemo
+
+dotnet add package Microsoft.Extensions.Http.Resilience
+
+Step 2: Configure Circuit Breaker in Program.cs
+If 3 consecutive failures occur, stop calling the API for 10 seconds
+
